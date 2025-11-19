@@ -1,0 +1,183 @@
+:root {
+    --primary-color: #9c27b0; /* Naya Purple: Wisdom & Calm */
+    --background-color: #f4f7f6;
+    --text-color: #333333;
+    --border-radius: 8px;
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+header {
+    background-color: var(--primary-color);
+    color: white;
+    width: 100%;
+    padding: 20px 0;
+    text-align: center;
+    box-shadow: var(--shadow);
+}
+
+header h1 { margin: 0; font-weight: 700; }
+header p { margin: 5px 0 0 0; opacity: 0.9; }
+
+main.page {
+    width: 90%;
+    max-width: 700px;
+    background-color: white;
+    padding: 30px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    margin-top: 40px;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.hidden { display: none !important; }
+
+/* --- Buttons --- */
+.primary-btn, .secondary-btn {
+    padding: 12px 25px;
+    border: none;
+    border-radius: var(--border-radius);
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    margin-top: 15px;
+    font-weight: 700;
+}
+
+.primary-btn { 
+    background-color: var(--primary-color); 
+    color: white; 
+}
+.primary-btn:hover { 
+    background-color: #8e24aa; /* Darker Purple for hover */
+}
+.secondary-btn { background-color: #cccccc; color: var(--text-color); }
+.secondary-btn:hover { background-color: #bbbbbb; }
+
+/* --- Mood Selection Grid (Default: 3 columns) --- */
+.mood-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.mood-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 10px;
+    border: 2px solid #e0e0e0;
+    border-radius: var(--border-radius);
+    background-color: white;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.mood-btn:hover {
+    border-color: var(--primary-color);
+    background-color: #f6e5fb; /* Light Purple background on hover */
+    transform: translateY(-2px);
+}
+
+.mood-btn span {
+    font-size: 40px; 
+    margin-bottom: 5px;
+}
+
+/* --- Dashboard & History --- */
+.today-section {
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 20px;
+}
+
+#todays-mood-display { font-size: 20px; margin: 10px 0; }
+.mood-highlight { color: var(--primary-color); font-weight: 700; }
+.privacy-note { font-size: 12px; color: #888; margin-top: 20px; }
+
+#mood-history-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    text-align: left;
+}
+#mood-history-table th, #mood-history-table td { padding: 10px; border: 1px solid #ddd; }
+#mood-history-table th { background-color: #f9f9f9; font-weight: 700; }
+
+
+/* --- Mood Trend Chart Styling --- */
+.chart-container {
+    margin-top: 30px;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: var(--border-radius);
+    background-color: #ffffff;
+}
+.chart-bar {
+    display: flex;
+    align-items: center;
+    margin: 8px 0;
+    font-size: 14px;
+}
+.bar-label {
+    width: 80px;
+    text-align: right;
+    padding-right: 10px;
+    font-weight: 500;
+}
+.bar-fill {
+    height: 20px;
+    background-color: var(--primary-color); /* Purple bar */
+    border-radius: 4px;
+    transition: width 0.5s ease-out;
+    opacity: 0.8;
+    min-width: 2px;
+}
+.bar-percentage {
+    margin-left: 10px;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+
+/* 📱 MEDIA QUERIES (Mobile Responsiveness) */
+@media (max-width: 500px) {
+    main.page {
+        padding: 20px;
+        margin-top: 20px;
+    }
+    
+    .mood-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+    
+    .mood-btn span {
+        font-size: 30px; 
+    }
+
+    header h1 {
+        font-size: 24px;
+    }
+    header p {
+        font-size: 14px;
+    }
+    
+    #mood-history-table th, #mood-history-table td {
+        padding: 8px;
+        font-size: 14px;
+    }
+}

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MASTISHK - Student Well-being</title> 
+    <link rel="stylesheet" href="style.css"> 
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <h1>MASTISHK</h1>
+        <p>Your Private Mental Well-being Tracker for Students</p>
+    </header>
+
+    <main id="home-page" class="page active">
+        <h2>Welcome Student!</h2>
+        <p>MASTISHK is a safe, private tool to help you track your daily mood without needing any login or personal data.</p>
+        <button id="start-tracking-btn" class="primary-btn">Start Tracking Today</button>
+        <p class="privacy-note">Your data is saved only on your device (100% Private).</p>
+    </main>
+
+    <main id="selection-page" class="page hidden">
+        <h2>Select Your Mood for Today</h2>
+        <div id="mood-options" class="mood-grid">
+            </div>
+    </main>
+
+    <main id="dashboard-page" class="page hidden">
+        <h2>Your Well-being Dashboard</h2>
+        
+        <section class="today-section">
+            <p>Today's Date: <span id="today-date"></span></p>
+            <div id="todays-mood-display">
+                <p>Today's Mood: <span id="current-mood-text" class="mood-highlight"></span></p>
+            </div>
+            <button id="update-mood-btn" class="secondary-btn">Update Mood</button>
+        </section>
+
+        <hr>
+
+        <section class="history-section">
+            <h3>Past Mood History</h3>
+            <table id="mood-history-table">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Mood</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    </tbody>
+            </table>
+            <p id="no-history-msg" class="privacy-note hidden">No tracking history found.</p>
+        </section>
+    </main>
+    
+    <script src="script.js"></script>
+</body>
+</html>
